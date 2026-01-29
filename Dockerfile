@@ -18,8 +18,10 @@ RUN touch database/database.sqlite
 
 EXPOSE 8000
 
-CMD php artisan key:generate --force && \
+CMD cp .env.example .env && \
+    php artisan key:generate --force && \
     touch database/database.sqlite && \
     chmod 777 database && chmod 777 database/database.sqlite && \
     php artisan migrate --force && \
     php artisan serve --host=0.0.0.0 --port=8000
+
