@@ -4,10 +4,13 @@ RUN apt-get update && apt-get install -y \
     git unzip libsqlite3-dev \
     && docker-php-ext-install pdo pdo_sqlite
 
-COPY . /app
 WORKDIR /app
 
+# Copy ONLY the Laravel app
+COPY livepoll/ /app/
+
 RUN curl -sS https://getcomposer.org/installer | php -- --install-dir=/usr/local/bin --filename=composer
+
 RUN composer install --no-dev --optimize-autoloader
 
 RUN php artisan key:generate || true
